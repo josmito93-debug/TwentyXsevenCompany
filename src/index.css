@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep Forest Green Palette */
+    --background: 150 33% 7%;
+    --foreground: 40 33% 96%;
+
+    --card: 150 33% 10%;
+    --card-foreground: 40 33% 96%;
+
+    --popover: 150 33% 8%;
+    --popover-foreground: 40 33% 96%;
+
+    /* Rich Gold Primary */
+    --primary: 43 67% 52%;
+    --primary-foreground: 150 33% 7%;
+
+    /* Forest Green Secondary */
+    --secondary: 150 28% 20%;
+    --secondary-foreground: 40 33% 96%;
+
+    /* Muted tones */
+    --muted: 150 20% 15%;
+    --muted-foreground: 40 15% 60%;
+
+    /* Gold Accent */
+    --accent: 43 67% 52%;
+    --accent-foreground: 150 33% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 150 20% 18%;
+    --input: 150 20% 18%;
+    --ring: 43 67% 52%;
+
+    --radius: 0.75rem;
+
+    /* Custom Luxury Colors - Deepened for higher contrast */
+    --forest-deep: 153 60% 4%;
+    --forest-dark: 155 50% 8%;
+    --forest-medium: 150 28% 16%;
+    --forest-light: 150 22% 24%;
+
+    --gold: 43 74% 49%;
+    --gold-light: 43 60% 65%;
+    --gold-dark: 43 75% 35%;
+    --gold-muted: 43 30% 40%;
+
+    --cream: 40 33% 98%;
+    --ivory: 40 25% 95%;
+    --charcoal: 0 0% 8%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 75% 35%) 0%, hsl(43 74% 49%) 50%, hsl(43 60% 65%) 100%);
+    --gradient-forest: linear-gradient(180deg, hsl(153 60% 4%) 0%, hsl(155 50% 8%) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 10px 40px -10px hsl(43 74% 49% / 0.25);
+    --shadow-soft: 0 20px 40px -20px hsl(0 0% 0% / 0.7);
+    --shadow-elegant: 0 30px 60px -15px hsl(43 74% 49% / 0.15);
+
+    /* Typography */
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    /* Sidebar */
+    --sidebar-background: 150 33% 7%;
+    --sidebar-foreground: 40 33% 96%;
+    --sidebar-primary: 43 67% 52%;
+    --sidebar-primary-foreground: 150 33% 7%;
+    --sidebar-accent: 150 28% 20%;
+    --sidebar-accent-foreground: 40 33% 96%;
+    --sidebar-border: 150 20% 18%;
+    --sidebar-ring: 43 67% 52%;
+  }
+
+  .dark {
+    --background: 150 33% 7%;
+    --foreground: 40 33% 96%;
+    --card: 150 33% 10%;
+    --card-foreground: 40 33% 96%;
+    --popover: 150 33% 8%;
+    --popover-foreground: 40 33% 96%;
+    --primary: 43 67% 52%;
+    --primary-foreground: 150 33% 7%;
+    --secondary: 150 28% 20%;
+    --secondary-foreground: 40 33% 96%;
+    --muted: 150 20% 15%;
+    --muted-foreground: 40 15% 60%;
+    --accent: 43 67% 52%;
+    --accent-foreground: 150 33% 7%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 150 20% 18%;
+    --input: 150 20% 18%;
+    --ring: 43 67% 52%;
+    --sidebar-background: 150 33% 7%;
+    --sidebar-foreground: 40 33% 96%;
+    --sidebar-primary: 43 67% 52%;
+    --sidebar-primary-foreground: 150 33% 7%;
+    --sidebar-accent: 150 28% 20%;
+    --sidebar-accent-foreground: 40 33% 96%;
+    --sidebar-border: 150 20% 18%;
+    --sidebar-ring: 43 67% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Lenis smooth scrolling config if used later */
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-gold/30 selection:text-gold-light;
+    font-family: var(--font-sans);
+    /* Base fluid typography formula */
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    /* Add subtle film grain overlay */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  /* Disable smooth scroll for people who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    /* Tighter leading for display text to look more editorial */
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+
+  /* Elegant underline animation for links */
+  .link-elegant {
+    @apply relative inline-block;
+  }
+
+  .link-elegant::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-primary origin-left scale-x-0 transition-transform duration-500 ease-out;
+  }
+
+  .link-elegant:hover::after {
+    @apply scale-x-100;
+  }
+
+  /* Gold glow button effect */
+  .btn-glow {
+    @apply relative overflow-hidden transition-all duration-300;
+    box-shadow: 0 0 0 0 hsl(var(--gold) / 0);
+  }
+
+  .btn-glow:hover {
+    box-shadow: var(--shadow-gold);
+  }
+
+  /* Animated gold shimmer effect */
+  .gold-shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .gold-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        hsl(var(--gold) / 0.15),
+        hsl(var(--gold) / 0.3),
+        hsl(var(--gold) / 0.15),
+        transparent);
+    animation: shimmer-move 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer-move {
+    0% {
+      left: -100%;
+    }
+
+    50% {
+      left: 100%;
+    }
+
+    100% {
+      left: 100%;
+    }
+  }
+
+  /* Luxury card with animated gold glow */
+  .card-luxury {
+    @apply relative bg-card border border-border/50 overflow-hidden transition-all duration-500 rounded-xl;
+  }
+
+  .card-luxury::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500 rounded-xl;
+    background: linear-gradient(135deg, hsl(var(--gold) / 0.1) 0%, transparent 50%);
+  }
+
+  .card-luxury:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Floating gold orb effect */
+  .gold-orb {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--gold) / 0.2) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    animation: float-orb 8s ease-in-out infinite;
+  }
+
+  @keyframes float-orb {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    25% {
+      transform: translate(30px, -20px) scale(1.1);
+    }
+
+    50% {
+      transform: translate(-20px, 30px) scale(0.9);
+    }
+
+    75% {
+      transform: translate(20px, 20px) scale(1.05);
+    }
+  }
+
+  /* Pulsing gold border glow */
+  .glow-border {
+    @apply relative rounded-xl;
+  }
+
+  .glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(45deg,
+        hsl(var(--gold) / 0.5),
+        hsl(var(--gold) / 0.1),
+        hsl(var(--gold) / 0.5),
+        hsl(var(--gold) / 0.1));
+    background-size: 300% 300%;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    animation: gradient-shift 4s ease infinite;
+  }
+
+  .glow-border:hover::after {
+    opacity: 1;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Gold accent line */
+  .gold-line {
+    @apply h-px bg-gradient-to-r from-transparent via-primary to-transparent;
+  }
+
+  /* Fade reveal animation */
+  .fade-reveal {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+
+  .fade-reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* Editorial text styling */
+  .text-editorial {
+    font-family: var(--font-serif);
+    @apply tracking-tight leading-tight;
+  }
+
+  /* Luxury section spacing */
+  .section-luxury {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  /* Decorative corner accent */
+  .corner-accent::before {
+    content: '';
+    @apply absolute top-0 left-0 w-16 h-px bg-primary;
+  }
+
+  .corner-accent::after {
+    content: '';
+    @apply absolute top-0 left-0 w-px h-16 bg-primary;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-forest-deep {
+    background-color: hsl(var(--forest-deep));
+  }
+
+  .bg-forest-dark {
+    background-color: hsl(var(--forest-dark));
+  }
+
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+
+  .text-cream {
+    color: hsl(var(--cream));
+  }
+
+  .text-ivory {
+    color: hsl(var(--ivory));
+  }
+
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+
+  .bg-gold-gradient {
+    background: var(--gradient-gold);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+}
